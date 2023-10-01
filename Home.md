@@ -9,7 +9,7 @@
 
 ## run_methylation_arrays: Illumina methylation arrays (450K, Epicv1, Epicv2)
 
-## Parallelisation 
+## [Parallelisation](https://github.com/VanLoo-lab/ASCAT.sc/wiki/Parallelisation)
 
 
 
