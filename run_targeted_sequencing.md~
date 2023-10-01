@@ -1,0 +1,22 @@
+# Running on targeted sequencing data
+
+
+This function leverages off-target reads from pull-down experiments
+(exome or targeted panels, including clinical panels) to derive
+genome-wide copy-number profiles. 
+
+This drastically increase the genome
+coverage of the copy-number profiles (as typically panels cover a few
+tens of MB at most) but should complement
+copy-number profiles based on on-target reads, as these carry
+allele-specific signal (heterozygous SNPs) and have high
+local discriminatory power due to the high read depth on the targets.
+
+This function can also be used on whole-exome data for which the on-target-based
+copy-number profiles with ASCATv3 are too noisy; or in the case of
+inbred mice, for which there are too little heterozygous SNPs to infer the allele-specific profiles. 
+
+
+## Typical run for human or mouse
+
+
