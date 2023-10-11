@@ -35,7 +35,8 @@ library(ASCAT.sc)
 res <- run_methylation_array(idat_dir=idat_dir,#path to the directory containing *all* the idat raw files
                              id_normals=id_normals,#optional: IDs of the normal diploid samples in your dataset
                              outdir="/path/to/output/diretory/",#path to the outputs (should exist)
-                             projectname="name_of_this_project",#nametagof your project or of your run
+	                         platform="450K",#platform, one of: "450K", "epicv1" or "epicv2"
+	                         projectname="name_of_this_project",#nametagof your project or of your run
                              MC.CORES=4)#number of cores to use
 ```
 
