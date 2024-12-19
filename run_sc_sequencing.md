@@ -199,3 +199,25 @@ phasing method was applied upstream.
 In each profile, two values of the BAF are calculated (BAF and
 BAF_noswitch), assuming the presence or absence of switch errors in
 the phases, respectively. 
+
+
+## Inputting SV breakpoints
+
+
+You can now input breakpoints in the run_sc_sequencing with the
+argument "svinput". 
+
+For now, it will only work for multipcf = TRUE.
+
+This should be an data.frame with column 1 = contig
+name (should follow the same logic as argument allchr); column2 =
+breakpoint position.
+
+Example format:
+
+```{r}
+svinput=data.frame(chr=c("chr1","chr1","chr1","chr2","chr6"),
+                   pos=c(40000000,40100000,120000000,40000000,40000000))
+```
+
+
