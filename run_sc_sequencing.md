@@ -207,11 +207,13 @@ the phases, respectively.
 You can now input breakpoints in the run_sc_sequencing with the
 argument "svinput". 
 
-For now, it will only work for multipcf = TRUE.
+For now, it will only work for run_sc_sequencing.
 
-This should be an data.frame with column 1 = contig
-name (should follow the same logic as argument allchr); column2 =
-breakpoint position.
+The svinput should be a data.frame with:
+- column 1 = contig name (should follow the same logic as argument
+allchr); 
+- column2 = breakpoint position.
+
 
 Example format:
 
