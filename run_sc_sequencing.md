@@ -155,6 +155,69 @@ Follow the same input format as for bulk shallow-coverage WGS (see
 above section).
 
 
+## Run these modes on any organisms
+
+
+Currently, there are precomputed tracks for human hg19, and hg38, as
+well as mouse mm39.
+
+However, if tracks for another build needs to be used, or even another
+organism, one can derive the tracks (GC and bin definition) directly
+from the fasta file. This is done with the function
+*getBins_lSe_GC_from_fasta* as in the example code below.
+
+
+```{r}
+fasta="~/Downloads/GRCm38.primary_assembly.genome.fa.gz"
+CHRS = paste0("", c(1:19, "X")) ##contig names
+WINDOW=5000##starting WINDOW - expert only - do not change
+outdir="./" ## output directory for the tracks
+filename_save="mm10" ## name ofthe build
+################################################
+test=getBins_lSe_GC_from_fasta(fasta,
+CHRS=CHRS,
+WINDOW=WINDOW,
+outdir=outdir,
+filename_save=filename_save)
+```
+
+Once the function is run, it will produce two .Rda files with the bin
+definition and their GC content. These need to be loaded in the global
+envrionment before running run_sc_sequencing.
+
+```{r}
+################################################
+load(file=paste(outdir,"/lGCT_",filename_save,".",WINDOW,".Rda",sep=""))
+load(file=paste(outdir,"/lSe_",filename_save,".",WINDOW,".Rda",sep=""))
+################################################
+```
+
+After loading the tracks, simply run the function with the argument
+"build" set to the name of your new build and provide the
+corresponding contig names.
+
+
+```{r}
+
+library(ASCAT.sc)
+
+res <- run_sc_sequencing(tumour_bams=bams, ##vector of full paths to your bam files
+                          sex=rep("female",length(bams)), ##sex for each bam
+                          allchr=paste0("chr",c(1:19,"X")),
+                          binsize=500000, ##bin size - reduce at higher depths
+                          purs = seq(.2, 1, 0.01),##value of purity
+                          ploidies = seq(1.7,5, 0.01), ##value of ploidy
+                          maxtumourpsi=5, ## maximum tumour poidy considered
+                          build="mm10", ##build, something other than mm10, hg19 or hg38
+                          MC.CORES=1,##how many cores to use
+                          outdir="/path/to/your/output/directory/",
+                          projectname="name_of_your_project",
+						  multipcf=F)
+
+```
+
+
+
 ## Multipcf - multiple BAM files from the same tumor 
 
 Whether running on shallow-coverage bulk or single-cell data, if
@@ -212,7 +275,7 @@ For now, it will only work for run_sc_sequencing.
 The svinput should be a data.frame with:
 - column 1 = contig name (should follow the same logic as argument
 allchr); 
-- column2 = breakpoint position.
+- column 2 = breakpoint position.
 
 
 Example format:
